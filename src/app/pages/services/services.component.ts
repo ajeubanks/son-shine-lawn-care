@@ -16,14 +16,14 @@ import { ServiceCardComponent } from '../../shared/service-card/service-card.com
             Care that shows from the curb.
           </h1>
           <p class="text-base leading-relaxed text-brand-muted">
-            From regular lawn maintenance and landscaping to tree removal, spraying applications,
-            and much more—every job is built around dependable workmanship you can count on.
+            Lawn care, landscaping, irrigation, tree work, pressure washing, and hardscaping—
+            every job built around dependable workmanship you can count on.
           </p>
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (service of services; track service.number) {
-            <app-service-card [service]="service" [useDetail]="true" />
+            <app-service-card [service]="service" />
           }
         </div>
       </div>

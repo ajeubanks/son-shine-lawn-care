@@ -1,7 +1,7 @@
 export const BUSINESS = {
   name: 'Son Shine Lawn Care',
-  phoneDisplay: '(912) 481-4537',
-  phoneHref: 'tel:+19124814537',
+  phoneDisplay: '(912) 657-1129',
+  phoneHref: 'tel:+19126571129',
   tagline: 'Dependable lawn care. Honest service. A difference you can see.',
   hours: [
     'Mon-Fri: 7am–6pm',
@@ -22,45 +22,65 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'About Us', path: '/about' },
 ];
 
+export interface Contact {
+  name: string;
+  phoneDisplay: string;
+  phoneHref: string;
+}
+
+export const CONTACTS: Contact[] = [
+  { name: 'Hal', phoneDisplay: '(912) 657-1129', phoneHref: 'tel:+19126571129' },
+  { name: 'Brian', phoneDisplay: '(912) 481-4537', phoneHref: 'tel:+19124814537' },
+];
+
 export interface ServiceItem {
   number: string;
   title: string;
-  description: string;
-  detail?: string;
+  points: string[];
 }
 
 export const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    title: 'Regular Lawn Maintenance',
-    description:
-      'Consistent mowing, edging, and tidy finishes that keep your property looking sharp week after week.',
-    detail:
-      'Scheduled lawn care with clean edges, neat beds, and a reliable finish—so your yard stays presentation-ready all season.',
+    title: 'Lawn Maintenance',
+    points: [
+      'Lawn mowing, edging, and trimming',
+      'Weed control and routine yard upkeep',
+      'Leaf removal and seasonal cleanup',
+    ],
   },
   {
     number: '02',
-    title: 'Landscaping Services',
-    description:
-      'Thoughtful trimming, bed work, and detail landscaping that brings polish to your property.',
-    detail:
-      'From shrub shaping to bed maintenance and curb-appeal upgrades, we handle the detail work that elevates your outdoor space.',
+    title: 'Landscaping',
+    points: [
+      'Landscape design and installation',
+      'Flower beds, shrubs, and mulch installation',
+      'Yard improvements and property beautification',
+    ],
   },
   {
     number: '03',
-    title: 'Tree Removal',
-    description:
-      'Safe, professional tree removal to clear hazards and open up your landscape with care.',
-    detail:
-      'We assess, remove, and clean up thoroughly—leaving your property safer and ready for whatever comes next.',
+    title: 'Sprinkler Installation',
+    points: [
+      'New irrigation system installation',
+      'Sprinkler head replacement and adjustments',
+      'Irrigation system repairs and maintenance',
+    ],
   },
   {
     number: '04',
-    title: 'Spraying Applications',
-    description:
-      'Targeted spraying applications to help control weeds, pests, and keep your lawn healthier.',
-    detail:
-      'Professional spraying applications tailored to your property’s needs, applied carefully with clear communication throughout.',
+    title: 'Tree Work',
+    points: ['Tree removal', 'Tree trimming', 'Tree pruning', 'Tree disposal'],
+  },
+  {
+    number: '05',
+    title: 'Pressure Wash',
+    points: ['Soft washing', 'Hard washing', 'Roof cleaning'],
+  },
+  {
+    number: '06',
+    title: 'Hardscaping',
+    points: ['Border rock', 'Flagstone walkways'],
   },
 ];
 
@@ -104,41 +124,30 @@ export const SERVICE_AREA_GROUPS = [
   'Screven County & surrounding areas',
 ];
 
-export interface TestimonialSlide {
-  image: string;
-  imageLabel: string;
-  quote: string;
-  author: string;
-  role: string;
-  initials: string;
+export interface WorkPhoto {
+  src: string;
+  alt: string;
 }
 
-export const TESTIMONIALS: TestimonialSlide[] = [
+export const WORK_PHOTOS: WorkPhoto[] = [
   {
-    image: '/images/results-1.jpg',
-    imageLabel: 'Fresh, Even Mowing',
-    quote:
-      'Son Shine is dependable, professional, and genuinely cares about the quality of their work. Our yard has never looked better.',
-    author: 'James M.',
-    role: 'Recurring customer',
-    initials: 'JM',
+    src: '/images/B9D7D9B4-4EB7-47AC-BAF8-86E7D7366C12.jpeg',
+    alt: 'Finished front yard with a curved paver driveway, fresh lawn, and mulched beds',
   },
   {
-    image: '/images/results-2.jpg',
-    imageLabel: 'Crisp Edging',
-    quote:
-      'They show up when they say they will and leave everything looking sharp. Communication is clear and the results speak for themselves.',
-    author: 'Sarah K.',
-    role: 'Homeowner',
-    initials: 'SK',
+    src: '/images/B364EB0E-5537-4882-A525-EDAB7EFF6258.jpeg',
+    alt: 'Curved lawn island edged with stone and a planted center bed',
   },
   {
-    image: '/images/results-3.jpg',
-    imageLabel: 'Landscaping Finish',
-    quote:
-      'Our yard cleanup and landscaping work was thorough and professional. The property finally has that finished look we wanted.',
-    author: 'David R.',
-    role: 'Local resident',
-    initials: 'DR',
+    src: '/images/262E2F22-8747-4BEB-97B3-94F894F7CE19.jpeg',
+    alt: 'Paver driveway leading to a landscaped home entrance',
+  },
+  {
+    src: '/images/98743CBC-9145-4124-9E3E-2CEB8573B5D0.jpeg',
+    alt: 'Mulched planting bed with shrubs along a curved driveway',
+  },
+  {
+    src: '/images/06220CCC-26BB-433C-A20E-60F9F8323AEE.jpeg',
+    alt: 'Flagstone-style walkway and fresh beds beside a paver driveway',
   },
 ];

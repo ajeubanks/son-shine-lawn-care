@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   BUSINESS,
+  CONTACTS,
   NAV_LINKS,
   SERVICE_AREA_GROUPS,
 } from '../../core/content';
@@ -61,15 +62,19 @@ import {
           <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-white">
             Get In Touch
           </h3>
-          <a
-            [href]="phoneHref"
-            class="mb-3 block text-lg font-semibold text-brand-yellow transition hover:brightness-95"
-          >
-            {{ phoneDisplay }}
-          </a>
-          @for (line of hours; track line) {
-            <p class="text-sm text-white/70">{{ line }}</p>
-          }
+          <ul class="mb-4 space-y-3">
+            @for (contact of contacts; track contact.name) {
+              <li>
+                <p class="text-xs uppercase tracking-[0.14em] text-white/60">{{ contact.name }}</p>
+                <a
+                  [href]="contact.phoneHref"
+                  class="text-lg font-semibold text-brand-yellow transition hover:brightness-95"
+                >
+                  {{ contact.phoneDisplay }}
+                </a>
+              </li>
+            }
+          </ul>
         </div>
       </div>
 
@@ -87,8 +92,7 @@ import {
 export class FooterComponent {
   readonly navLinks = NAV_LINKS;
   readonly serviceAreas = SERVICE_AREA_GROUPS;
-  readonly phoneDisplay = BUSINESS.phoneDisplay;
-  readonly phoneHref = BUSINESS.phoneHref;
+  readonly contacts = CONTACTS;
   readonly hours = BUSINESS.hours;
   readonly tagline = BUSINESS.tagline;
   readonly year = new Date().getFullYear();

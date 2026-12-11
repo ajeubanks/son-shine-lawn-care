@@ -4,11 +4,11 @@ import {
   BUSINESS,
   CORE_VALUES,
   SERVICES,
+  WORK_PHOTOS,
 } from '../../core/content';
 import { SectionLabelComponent } from '../../shared/section-label/section-label.component';
 import { ServiceCardComponent } from '../../shared/service-card/service-card.component';
 import { SunIconComponent } from '../../shared/sun-icon/sun-icon.component';
-import { TestimonialSliderComponent } from '../../shared/testimonial-slider/testimonial-slider.component';
 
 @Component({
   selector: 'app-home',
@@ -18,14 +18,13 @@ import { TestimonialSliderComponent } from '../../shared/testimonial-slider/test
     SectionLabelComponent,
     ServiceCardComponent,
     SunIconComponent,
-    TestimonialSliderComponent,
   ],
   template: `
     <!-- Hero -->
     <section class="relative min-h-[88vh] overflow-hidden bg-neutral-900">
       <img
-        src="/images/hero-lawn.jpg"
-        alt="Manicured lawn with professional mowing stripes"
+        [src]="hero.src"
+        [alt]="hero.alt"
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/15"></div>
@@ -104,12 +103,12 @@ import { TestimonialSliderComponent } from '../../shared/testimonial-slider/test
             </h2>
           </div>
           <p class="max-w-md text-sm leading-relaxed text-brand-muted lg:justify-self-end lg:text-base">
-            From lawn maintenance and landscaping to tree removal, spraying applications, and much
-            more—reliable, detail-focused care with no shortcuts.
+            Lawn care, landscaping, irrigation, tree work, pressure washing, and hardscaping—
+            dependable work with no shortcuts.
           </p>
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (service of services; track service.number) {
             <app-service-card [service]="service" />
           }
@@ -122,8 +121,8 @@ import { TestimonialSliderComponent } from '../../shared/testimonial-slider/test
       <div class="grid lg:grid-cols-2">
         <div class="relative min-h-[320px] lg:min-h-[560px]">
           <img
-            src="/images/why-lawn.jpg"
-            alt="Lush green lawn with clean mowing stripes"
+            [src]="feature.src"
+            [alt]="feature.alt"
             class="absolute inset-0 h-full w-full object-cover"
           />
           <span class="absolute bottom-0 left-0 h-4 w-16 bg-brand-yellow"></span>
@@ -151,10 +150,31 @@ import { TestimonialSliderComponent } from '../../shared/testimonial-slider/test
       </div>
     </section>
 
-    <!-- Before & After -->
+    <!-- Recent work -->
     <section class="bg-brand-cream py-20 md:py-24">
       <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <app-testimonial-slider />
+        <div class="mb-10 max-w-2xl">
+          <app-section-label label="Our Work" class="mb-4 block" />
+          <h2 class="font-serif text-3xl text-brand-black md:text-5xl">
+            Results you can see.
+          </h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          @for (photo of photos; track photo.src; let i = $index) {
+            <figure
+              class="overflow-hidden bg-brand-white"
+              [class.lg:col-span-3]="i < 2"
+              [class.lg:col-span-2]="i >= 2"
+            >
+              <img
+                [src]="photo.src"
+                [alt]="photo.alt"
+                class="h-72 w-full object-cover sm:h-80 lg:h-96"
+                loading="lazy"
+              />
+            </figure>
+          }
+        </div>
       </div>
     </section>
   `,
@@ -178,4 +198,7 @@ export class HomeComponent {
   readonly services = SERVICES;
   readonly values = CORE_VALUES;
   readonly stars = [1, 2, 3, 4, 5];
+  readonly photos = WORK_PHOTOS;
+  readonly hero = WORK_PHOTOS[0];
+  readonly feature = WORK_PHOTOS[1];
 }
